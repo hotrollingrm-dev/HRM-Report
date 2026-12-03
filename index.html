@@ -1662,6 +1662,98 @@ body.at-plan .bottomnav{display:none}
 .bd-lopt.on{background:var(--lc);color:#fff}
 .bd-lopt.on[style*="E2A43B"]{color:#2A1416}
 .pl-hopen.is-bd b{color:#A3243A}
+
+/* ===== เวอร์ชันคอม: เมนูซ้าย + พื้นที่ทำงานขวา ===== */
+.pd-side,.pd-main{display:contents}
+.pd-tools,.pd-hint,.pd-label{display:none}
+@media (min-width:1100px){
+  body.at-plan #app{max-width:none}
+  #s-plan .appbar{padding-left:28px;padding-right:28px}
+  #s-plan .plan-wrap{display:grid;grid-template-columns:clamp(300px,24vw,360px) minmax(0,1fr);gap:24px;align-items:start;
+    width:100%;max-width:1720px;margin:0 auto;padding:8px 28px 40px;box-sizing:border-box}
+  .pd-side{display:block;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;padding:2px 4px 8px 2px;scrollbar-width:thin}
+  .pd-main{display:block;min-width:0}
+  .pd-label{display:block;margin:4px 0 6px 4px;font-size:13px;color:#DCCBA8}
+  #s-plan.is-bd .pd-label{color:#F5C9C9}
+  .pl-kind{grid-template-columns:1fr;border-radius:18px;padding:6px;gap:4px}
+  .pl-kind button{border-radius:13px;text-align:left;padding:13px 16px;font-size:16px}
+  .pl-kind button:hover:not([aria-selected="true"]){background:rgba(251,241,222,.08)}
+  .pl-bar,.pd-spacer{display:none}
+  .pd-tools{display:flex;align-items:center;gap:16px;justify-content:space-between;flex-wrap:wrap;
+    background:#FBF1DE;color:#1B3A2A;border-radius:18px;padding:14px 18px;margin:0 0 12px;box-shadow:var(--paper-sh)}
+  .pd-head{min-width:0;flex:1 1 320px}
+  .pd-head h2{margin:0;font:800 24px/1.25 var(--font);color:#1B3A2A;overflow-wrap:anywhere}
+  .pd-head p{margin:2px 0 0;font-size:14px;color:#5B6E61}
+  #s-plan.is-bd .pd-head h2{color:#7A1420}
+  .pd-acts{display:flex;gap:8px;flex-wrap:wrap}
+  .pd-btn{min-height:44px;padding:0 16px;border-radius:12px;border:1.5px solid #DCCBA8;background:#fff;color:#1B3A2A;
+    font:700 14.5px var(--font);cursor:pointer;transition:transform 140ms cubic-bezier(.22,1,.36,1),background-color 180ms ease}
+  .pd-btn:hover{background:#F2E6CC}
+  .pd-btn:active{transform:scale(.97)}
+  .pd-btn.pri{background:#2F6B4B;border-color:#2F6B4B;color:#FBF1DE}
+  .pd-btn.pri:hover{background:#265A40}
+  #s-plan.is-bd .pd-btn.pri{background:#A3243A;border-color:#A3243A}
+  #s-plan.is-bd .pd-btn.pri:hover{background:#7C1A2B}
+  .pd-hint{display:block;margin:10px 4px 0;font-size:13px;color:#DCCBA8;line-height:1.6}
+  #s-plan.is-bd .pd-hint{color:#F5C9C9}
+  .pl-add{width:auto;display:inline-flex;padding:0 22px;margin-top:2px;cursor:pointer}
+  .bd-adds{grid-template-columns:repeat(auto-fill,minmax(200px,max-content))}
+  /* ไทม์ไลน์แนวนอน */
+  .pl-tl.pd-tl{height:auto;overflow-x:auto;overflow-y:hidden;padding:0 8px 8px}
+  .pd-in{position:relative}
+  .pd-hl{position:absolute;width:0;border-left:1px solid #E6D6B6;pointer-events:none}
+  .pd-hl.day{border-left:2px solid #C9A0A0}
+  .pd-hx{position:absolute;top:10px;transform:translateX(-50%);font:700 13px/1.1 var(--font);color:#1B3A2A;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:center}
+  .pd-hx small{display:block;font-size:11px;font-weight:600;color:#A3243A;margin-top:-12px;margin-bottom:1px}
+  .pd-hx.ot{color:#A3243A}
+  .pd-hx.first{transform:none}.pd-hx.last{transform:translateX(-100%)}
+  .bd-times{grid-template-columns:1fr}
+  .pl-add.bd-add b{color:currentColor}
+  .pd-otband{position:absolute;background:repeating-linear-gradient(-45deg,rgba(226,164,59,.14) 0 9px,rgba(226,164,59,.04) 9px 18px);border-left:3px solid #E2A43B;pointer-events:none}
+  .pd-otband span{position:absolute;right:8px;top:4px;font:800 12px var(--font);color:#C4862A}
+  .pd-downband{position:absolute;background:rgba(163,36,58,.06);pointer-events:none}
+  .pd-row{position:absolute;border-top:1px dashed #E6D6B6;cursor:copy}
+  .pd-row:hover{background:rgba(47,107,75,.05)}
+  #s-plan.is-bd .pd-row:hover{background:rgba(163,36,58,.05)}
+  .pd-lbl{position:absolute;left:0;box-sizing:border-box;border-radius:12px;padding:10px 12px;background:var(--lc);color:#fff;display:flex;flex-direction:column;gap:2px;overflow:hidden}
+  .pd-lbl[style*="E2A43B"]{color:#2A1416}
+  .pd-lbl b{font:800 16px/1.25 var(--font)}
+  .pd-lbl span{font-size:12.5px;line-height:1.35;opacity:.92;overflow-wrap:anywhere}
+  .pd-lbl em{font-style:normal;font-size:12px;opacity:.8;margin-top:auto}
+  .pd-bar{position:absolute;box-sizing:border-box;border-radius:10px;background:var(--bc);padding:6px 10px;display:flex;flex-direction:column;justify-content:center;gap:2px;
+    cursor:grab;user-select:none;touch-action:none;box-shadow:0 2px 0 rgba(15,42,29,.35);transition:box-shadow 160ms ease,transform 140ms cubic-bezier(.22,1,.36,1);z-index:2;overflow:hidden}
+  .pd-bar:hover{box-shadow:0 2px 0 rgba(15,42,29,.35),0 6px 16px rgba(15,42,29,.25)}
+  .pd-bar:focus-visible{outline:3px solid #E2A43B;outline-offset:2px}
+  .pd-bar.drag{cursor:grabbing;z-index:5;box-shadow:0 10px 24px rgba(15,42,29,.35);transition:none}
+  .pd-bar.xs b,.pd-bar.xs .pd-tm{visibility:hidden}
+  .pd-bar b{font:800 14px/1.3 var(--font);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all;overflow-wrap:anywhere}
+  .pd-bar .pd-tm{font-size:12px;opacity:.92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+  .pd-bar.sm{padding:6px 8px}
+  .pd-bar.sm b{font-size:12px}
+  .pd-bar.sm .pd-tm{font-size:11px}
+  .pd-ls,.pd-rs{position:absolute;top:0;bottom:0;width:10px;cursor:ew-resize}
+  .pd-ls{left:0}.pd-rs{right:0}
+  .pd-ls::after,.pd-rs::after{content:"";position:absolute;top:50%;width:3px;height:22px;margin-top:-11px;border-radius:2px;background:currentColor;opacity:0;transition:opacity 150ms ease}
+  .pd-ls::after{left:3px}.pd-rs::after{right:3px}
+  .pd-bar:hover .pd-ls::after,.pd-bar:hover .pd-rs::after{opacity:.55}
+  .pd-v{position:absolute;width:0;border-left:2.5px dashed #A3243A;z-index:3;pointer-events:none}
+  .pd-v span{position:absolute;bottom:-26px;left:0;transform:translateX(-50%);white-space:nowrap;font:800 11.5px var(--font);color:#fff;background:#A3243A;padding:4px 8px;border-radius:7px}
+  .pd-v.run{border-color:#2F6B4B}.pd-v.run span{background:#2F6B4B;transform:translateX(-90%)}
+  .pd-v.now{border-left-style:solid;border-color:#A3243A}
+  .pl-tl.pd-tl{padding-bottom:34px}
+  /* หน้าต่างกลางจอแทน bottom sheet */
+  .pl-sheet{left:50%;right:auto;top:50%;bottom:auto;width:560px;margin-left:0;max-height:86vh;border-radius:22px;padding:14px 22px 20px;
+    transform:translate(-50%,-47%) scale(.98);opacity:0;transition:transform 240ms cubic-bezier(.22,1,.36,1),opacity 200ms ease;box-shadow:0 24px 60px rgba(12,32,22,.45)}
+  .pl-sheet[data-st="true"]{transform:translate(-50%,-50%) scale(1);opacity:1}
+  .pl-sheet[data-st="false"]{transition:transform 170ms cubic-bezier(.55,.055,.675,.19),opacity 150ms ease,visibility 0s 170ms}
+  #plView{width:min(1180px,92vw)}
+  #plView .pl-imgwrap img{height:auto;width:100%;max-width:none}
+  #plView .pl-imgwrap{max-height:62vh;overflow:auto}
+  .pl-grip{display:none}
+}
+@media (min-width:1100px) and (prefers-reduced-motion:reduce){
+  .pl-sheet,.pl-sheet[data-st="true"]{transform:translate(-50%,-50%)!important}
+}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}}
 </style>
 </head>
@@ -1772,7 +1864,7 @@ body.at-plan .bottomnav{display:none}
           <span class="switch" id="swSplash" role="switch" tabindex="0"><i></i></span></div>
       </div>
       <div class="set-group">
-        <div class="set-row"><i class="ico" id="icTag"></i><span class="t">เวอร์ชัน</span><span class="v">3.3.0</span></div>
+        <div class="set-row"><i class="ico" id="icTag"></i><span class="t">เวอร์ชัน</span><span class="v">3.4.0</span></div>
         <button class="set-row" id="btnClearAct"><i class="ico" id="icHist"></i><span class="t">ล้างรายการล่าสุด</span><span class="v">›</span></button>
       </div>
       <div style="height:20px"></div>
@@ -1787,6 +1879,8 @@ body.at-plan .bottomnav{display:none}
       <div class="appbar-txt"><h1>แผนงานรายวัน</h1><p>RM TEAM · วางงานรายชั่วโมงของกะ</p></div>
     </header>
     <div class="wrap plan-wrap">
+      <div class="pd-side">
+      <p class="pd-label">ประเภทรายงาน</p>
       <div class="pl-kind" role="tablist" aria-label="ประเภทรายงาน">
         <button role="tab" data-kind="normal" id="plKindN">แผนงานปกติ</button>
         <button role="tab" data-kind="bd" id="plKindB">เครื่องพัง (Breakdown)</button>
@@ -1800,9 +1894,6 @@ body.at-plan .bottomnav{display:none}
           <button role="tab" data-shift="night" id="plNight"><b>กะดึก</b><small>20:00–08:00</small></button>
         </div>
       </div>
-      <div class="pl-sum" id="plSum"></div>
-      <div class="pl-tl" id="plTl" aria-label="ไทม์ไลน์รายชั่วโมง"></div>
-      <button class="pl-add" id="plAdd"><b>+</b> เพิ่มงาน</button>
       </div>
 
       <!-- โหมดเครื่องพัง -->
@@ -1827,11 +1918,31 @@ body.at-plan .bottomnav{display:none}
           <div class="bd-lanepick" id="bdLanePick"></div>
           <div id="bdOwners"></div>
         </div>
-        <div class="pl-sum" id="bdSum"></div>
-        <div class="pl-tl bd-tl" id="bdTl" aria-label="ไทม์ไลน์งานซ่อม"></div>
-        <div class="bd-adds" id="bdAdds"></div>
       </div>
-      <div style="height:96px"></div>
+      </div><!-- /pd-side -->
+      <div class="pd-main">
+        <div class="pd-tools">
+          <div class="pd-head"><h2 id="pdTitle"></h2><p id="pdSub"></p></div>
+          <div class="pd-acts">
+            <button type="button" class="pd-btn" id="pdHist">ประวัติ</button>
+            <button type="button" class="pd-btn" id="pdCopy">คัดลอกข้อความ</button>
+            <button type="button" class="pd-btn" id="pdPng">บันทึกรูป PNG</button>
+            <button type="button" class="pd-btn pri" id="pdPreview">ดูตัวอย่าง &amp; ส่ง LINE</button>
+          </div>
+        </div>
+        <div id="plNormalMain">
+          <div class="pl-sum" id="plSum"></div>
+          <div class="pl-tl" id="plTl" aria-label="ไทม์ไลน์รายชั่วโมง"></div>
+          <button class="pl-add" id="plAdd"><b>+</b> เพิ่มงาน</button>
+        </div>
+        <div id="plBdMain" hidden>
+          <div class="pl-sum" id="bdSum"></div>
+          <div class="pl-tl bd-tl" id="bdTl" aria-label="ไทม์ไลน์งานซ่อม"></div>
+          <div class="bd-adds" id="bdAdds"></div>
+        </div>
+        <p class="pd-hint">คลิกช่องว่างบนไทม์ไลน์เพื่อเพิ่มงาน ณ เวลานั้น · ลากแท่งงานเพื่อเลื่อนเวลา · ลากขอบซ้าย/ขวาเพื่อปรับเวลาเริ่ม/จบ · คลิกแท่งเพื่อแก้ไข · Esc ปิดหน้าต่าง</p>
+      </div>
+      <div class="pd-spacer" style="height:96px"></div>
     </div>
     <div class="pl-bar">
       <button class="pl-hist" id="plHistBtn">ประวัติ</button>
@@ -6454,6 +6565,11 @@ function renderPlan(){
   $('#plKindB').setAttribute('aria-selected',plKind==='bd');
   $('#s-plan').classList.toggle('is-bd',plKind==='bd');
   $('#plNormal').hidden=plKind==='bd'; $('#plBd').hidden=plKind!=='bd';
+  $('#plNormalMain').hidden=plKind==='bd'; $('#plBdMain').hidden=plKind!=='bd';
+  $('#pdTitle').textContent=plTitleNow();
+  $('#pdSub').textContent=plKind==='bd'
+    ? (bd.machine?bd.machine+' · ':'')+'หยุด '+bdStamp(bd.stop)+' → คาดว่าเดินได้ '+bdStamp(bd.restart)
+    : (plDate?plThaiDate(plDate)+' · ':'')+PL_SHIFT[plShift].name+' '+plClock(0)+'–'+plClock(PL_SHIFT[plShift].len);
   $('#s-plan .appbar-txt h1').textContent=plKind==='bd'?'รายงานเครื่องพัง':'แผนงานรายวัน';
   $('#s-plan .appbar-txt p').textContent=plKind==='bd'?'Breakdown · แผนงานซ่อมแยกตามฝ่าย':'RM TEAM · วางงานรายชั่วโมงของกะ';
   if(document.activeElement!==$('#plTitle')) $('#plTitle').value=plTitleNow();
@@ -6488,6 +6604,7 @@ function renderPlan(){
   let off=(nowMin-S.base+1440)%1440; const shiftDay=plShift==='night'&&nowMin<S.base?(()=>{const d=new Date(now);d.setDate(d.getDate()-1);return plLocalISO(d)})():plLocalISO(now);
   if(off<S.len && shiftDay===plDate) h+=`<div class="pl-now" style="top:${off/60*PL_HOUR_H}px"><i></i></div>`;
   const tl=$('#plTl'); tl.style.height=(S.len/60*PL_HOUR_H+12)+'px'; tl.innerHTML=h;
+  if(pdIsDesk()) pdRender();
 }
 
 /* ---------- หน้าจอโหมดเครื่องพัง ---------- */
@@ -6532,6 +6649,7 @@ function renderBd(){
   const mark=(m,cls,txt)=>{ if(m<r0||m>r1) return ''; return `<div class="bd-mark ${cls}" style="top:${BD_HEAD+6+(m-r0)/60*PL_HOUR_H}px"><span>${txt}</span></div>`; };
   h+=mark(bd.stop,'stop','หยุด '+bdClock(bd.stop))+mark(bd.restart,'run','คาดว่าเดินได้ '+bdClock(bd.restart));
   const tl=$('#bdTl'); tl.style.height=(BD_HEAD+hrs*PL_HOUR_H+16)+'px'; tl.innerHTML=h;
+  if(pdIsDesk()) pdRender();
   $('#bdAdds').innerHTML=on.map(k=>`<button class="pl-add bd-add" data-bdadd="${k}" style="--lc:${BD_LANES[k].color}"><b>+</b> งาน${BD_LANES[k].name}</button>`).join('');
 }
 
@@ -6570,8 +6688,8 @@ function bdOpenSheet(id,lane){
   plEditLane=t?t.lane:(lane||bdOn()[0]||'ele');
   const {r0,r1}=bdRange();
   const last=bd.tasks.filter(x=>x.lane===plEditLane).sort((a,b)=>a.e-b.e).slice(-1)[0];
-  let st=t?t.s:(last?last.e:Math.ceil(bd.stop/15)*15); st=Math.min(Math.max(st,r0),r1-PL_STEP);
-  const en=t?t.e:Math.min(st+60,r1);
+  let st=t?t.s:(plPreset?plPreset.s:(last?last.e:Math.ceil(bd.stop/15)*15)); st=Math.min(Math.max(st,r0),r1-PL_STEP);
+  const en=t?t.e:Math.min(st+60,r1); plPreset=null;
   $('#plSheetT').textContent=t?'แก้ไขงาน':'เพิ่มงาน';
   $('#plLaneF').hidden=false; $('#plAreaF').hidden=true;
   $('#plName').value=t?t.name:''; $('#plNote').value=t?(t.note||''):''; $('#plArea').value='';
@@ -6584,8 +6702,8 @@ function plOpenSheet(id){
   plEditId=id||null;
   const t=id?plTasks().find(x=>x.id===id):null;
   const last=plSorted().slice(-1)[0];
-  const st=t?t.start:(last?Math.min(last.end,PL_SHIFT[plShift].len-PL_STEP):30);
-  const en=t?t.end:Math.min(st+60,PL_SHIFT[plShift].len);
+  const st=t?t.start:(plPreset?Math.min(plPreset.s,PL_SHIFT[plShift].len-PL_STEP):(last?Math.min(last.end,PL_SHIFT[plShift].len-PL_STEP):30));
+  const en=t?t.end:Math.min(st+60,PL_SHIFT[plShift].len); plPreset=null;
   $('#plSheetT').textContent=t?'แก้ไขงาน':'เพิ่มงาน';
   $('#plName').value=t?t.name:''; $('#plArea').value=t?(t.area||''):''; $('#plNote').value=t?(t.note||''):'';
   $('#plErr').textContent=''; $('#plDel').hidden=!t;
@@ -7050,7 +7168,137 @@ document.addEventListener('input',e=>{
 });
 document.addEventListener('focusout',e=>{ if(e.target.id==='plTitle' && !e.target.value.trim()){ e.target.value=plTitleNow(); } });
 document.addEventListener('animationend',e=>{ if(e.target.id==='plSheet') e.target.classList.remove('shake'); });
-setInterval(()=>{ if(current==='plan') renderPlan(); },60000);
+setInterval(()=>{ if(current==='plan'&&!pdDrag) renderPlan(); },60000);
+/* ================= เวอร์ชันคอม (จอกว้าง ≥1100px): ไทม์ไลน์แนวนอน ลากปรับเวลาได้ ================= */
+const PD_MQ=window.matchMedia?matchMedia('(min-width:1100px)'):{matches:false};
+const pdIsDesk=()=>PD_MQ.matches;
+let plPreset=null, pdDrag=null, pdNoClick=0;
+const PD_ROW=76, PD_AXIS=46;
+function pdModel(){
+  if(plKind==='bd'){
+    const {r0,r1}=bdRange();
+    const lanes=bdOn().map(k=>({k,name:BD_LANES[k].name,owner:bd.lanes[k].owner,color:BD_LANES[k].color,
+      tasks:bd.tasks.filter(t=>t.lane===k).map(t=>({id:t.id,name:t.name,a:t.s,b:t.e,sub:t.note||''}))}));
+    return {kind:'bd',r0,r1,lbl:160,lanes,clock:bdClock};
+  }
+  const S=PL_SHIFT[plShift];
+  return {kind:'normal',r0:0,r1:S.len,lbl:0,ot:S.ot,clock:plClock,
+    lanes:[{k:'all',name:'',tasks:plSorted().map(t=>({id:t.id,name:t.name,a:t.start,b:t.end,sub:t.area||'',ot:plIsOT(t.start)}))}]};
+}
+function pdPack(ts){ const rows=[]; ts.sort((x,y)=>x.a-y.a).forEach(t=>{ let i=rows.findIndex(e=>e<=t.a); if(i<0){i=rows.length;rows.push(0);} rows[i]=t.b; t.row=i; }); return rows.length; }
+function pdRender(){
+  const M=pdModel(), tl=$(M.kind==='bd'?'#bdTl':'#plTl');
+  tl.classList.add('pd-tl'); tl.style.height='';
+  const hours=(M.r1-M.r0)/60, avail=tl.clientWidth-M.lbl-24;
+  const hw=Math.max(60,avail/hours), ppm=hw/60, inner=M.lbl+hours*hw+16;
+  const X=m=>M.lbl+(m-M.r0)*ppm;
+  let rowsTop=PD_AXIS, body='';
+  const laneBoxes=M.lanes.map(L=>{
+    const n=pdPack(L.tasks), rows=M.kind==='bd'?Math.max(1,n):Math.max(3,n);
+    const top=rowsTop, h=rows*PD_ROW+8; rowsTop+=h+(M.kind==='bd'?8:0);
+    return {L,top,h};
+  });
+  const H=rowsTop+8;
+  // แกนเวลา + เส้นชั่วโมง
+  let axis='';
+  for(let i=0;i<=hours;i++){
+    const m=M.r0+i*60, x=X(m), ot=M.kind==='normal'&&i*60>=M.ot;
+    const nd=M.kind==='bd'&&(i===0||bdDay(m)!==bdDay(m-60));
+    axis+=`<div class="pd-hl${nd&&i?' day':''}" style="left:${x}px;top:${PD_AXIS-6}px;height:${H-PD_AXIS+6}px"></div>
+      <span class="pd-hx${ot?' ot':''}${i===0?' first':''}${i===hours?' last':''}" style="left:${x}px">${nd?'<small>'+bdDay(m)+'</small>':''}${M.clock(m)}</span>`;
+  }
+  if(M.kind==='normal') body+=`<div class="pd-otband" style="left:${X(M.ot)}px;width:${(M.r1-M.ot)*ppm}px;top:${PD_AXIS}px;height:${H-PD_AXIS}px"><span>OT</span></div>`;
+  if(M.kind==='bd' && bd.restart>bd.stop) body+=`<div class="pd-downband" style="left:${X(Math.max(bd.stop,M.r0))}px;width:${(Math.min(bd.restart,M.r1)-Math.max(bd.stop,M.r0))*ppm}px;top:${PD_AXIS}px;height:${H-PD_AXIS}px"></div>`;
+  laneBoxes.forEach(({L,top,h})=>{
+    body+=`<div class="pd-row" data-pdlane="${L.k}" style="left:${M.lbl}px;width:${hours*hw}px;top:${top}px;height:${h}px"></div>`;
+    if(M.kind==='bd') body+=`<div class="pd-lbl" style="top:${top}px;height:${h}px;width:${M.lbl-12}px;--lc:${L.color}"><b>${esc(L.name)}</b><span>${L.owner?esc(L.owner):'ยังไม่ระบุผู้รับผิดชอบ'}</span><em>${L.tasks.length} งาน</em></div>`;
+    L.tasks.forEach(t=>{
+      const x=X(t.a)+2, w=Math.max(18,(t.b-t.a)*ppm-4), y=top+6+t.row*PD_ROW;
+      const col=M.kind==='bd'?L.color:(t.ot?'#A3243A':'#2F6B4B');
+      body+=`<div class="pd-bar${w<90?' sm':''}${w<56?' xs':''}" role="button" tabindex="0" data-pdid="${t.id}" data-a="${t.a}" data-b="${t.b}"
+        style="left:${x}px;top:${y}px;width:${w}px;height:${PD_ROW-10}px;--bc:${col};color:${plTextOn(col)}" title="${esc(t.name)} ${M.clock(t.a)}–${M.clock(t.b)}">
+        <i class="pd-ls"></i><b>${esc(t.name)}</b><span class="pd-tm">${M.clock(t.a)}–${M.clock(t.b)}${t.sub?' · '+esc(t.sub):''}</span><i class="pd-rs"></i></div>`;
+    });
+  });
+  // เส้นเวลา: ตอนนี้ / เครื่องหยุด / คาดว่าเดินได้
+  const vmark=(m,cls,txt)=>(m<M.r0||m>M.r1)?'':`<div class="pd-v ${cls}" style="left:${X(m)}px;top:${PD_AXIS-8}px;height:${H-PD_AXIS+8}px"><span>${txt}</span></div>`;
+  if(M.kind==='bd'){ body+=vmark(bd.stop,'stop','หยุด '+bdClock(bd.stop))+vmark(bd.restart,'run','คาดว่าเดินได้ '+bdClock(bd.restart)); }
+  else{
+    const S=PL_SHIFT[plShift], now=new Date(), nowMin=now.getHours()*60+now.getMinutes(), off=(nowMin-S.base+1440)%1440;
+    const shiftDay=plShift==='night'&&nowMin<S.base?(()=>{const d=new Date(now);d.setDate(d.getDate()-1);return plLocalISO(d)})():plLocalISO(now);
+    if(off<S.len&&shiftDay===plDate) body+=vmark(off,'now','ตอนนี้ '+plClock(off));
+  }
+  tl.innerHTML=`<div class="pd-in" style="width:${inner}px;height:${H}px" data-ppm="${ppm}" data-r0="${M.r0}" data-r1="${M.r1}" data-lbl="${M.lbl}">${axis}${body}</div>`;
+}
+function pdSet(id,a,b){
+  if(plKind==='bd'){ const t=bd.tasks.find(x=>x.id===id); if(t){ t.s=a; t.e=b; bdSave(); } }
+  else{ const L=plTasks().map(t=>t.id===id?{...t,start:a,end:b}:t); plSetTasks(L); }
+}
+document.addEventListener('pointerdown',e=>{
+  if(!pdIsDesk()||e.button!==0) return;
+  const bar=e.target.closest('.pd-bar'); if(!bar) return;
+  const inn=bar.closest('.pd-in');
+  pdDrag={bar,id:bar.dataset.pdid,mode:e.target.closest('.pd-rs')?'r':e.target.closest('.pd-ls')?'l':'m',
+    x0:e.clientX,a0:+bar.dataset.a,b0:+bar.dataset.b,a:+bar.dataset.a,b:+bar.dataset.b,
+    ppm:+inn.dataset.ppm,r0:+inn.dataset.r0,r1:+inn.dataset.r1,moved:false};
+  bar.setPointerCapture(e.pointerId);
+});
+document.addEventListener('pointermove',e=>{
+  const d=pdDrag; if(!d) return;
+  const dx=e.clientX-d.x0; if(!d.moved&&Math.abs(dx)<4) return;
+  d.moved=true; d.bar.classList.add('drag');
+  const dm=Math.round(dx/d.ppm/PL_STEP)*PL_STEP; let a=d.a0,b=d.b0;
+  if(d.mode==='m'){ const len=d.b0-d.a0; a=Math.min(Math.max(d.a0+dm,d.r0),d.r1-len); b=a+len; }
+  else if(d.mode==='r'){ b=Math.min(Math.max(d.b0+dm,d.a0+PL_STEP),d.r1); }
+  else { a=Math.max(Math.min(d.a0+dm,d.b0-PL_STEP),d.r0); }
+  if(a===d.a&&b===d.b) return; d.a=a; d.b=b;
+  d.bar.style.left=(+d.bar.closest('.pd-in').dataset.lbl+(a-d.r0)*d.ppm+2)+'px';
+  d.bar.style.width=Math.max(18,(b-a)*d.ppm-4)+'px';
+  const ck=plKind==='bd'?bdClock:plClock; d.bar.querySelector('.pd-tm').textContent=ck(a)+'–'+ck(b);
+});
+document.addEventListener('pointerup',()=>{
+  const d=pdDrag; if(!d) return; pdDrag=null;
+  if(d.moved){ pdNoClick=Date.now(); if(d.a!==d.a0||d.b!==d.b0){ pdSet(d.id,d.a,d.b); buzz(); toast('ปรับเวลาแล้ว'); } renderPlan(); }
+});
+document.addEventListener('pointercancel',()=>{ if(pdDrag){ pdDrag=null; renderPlan(); } });
+document.addEventListener('click',e=>{
+  if(!pdIsDesk()) return;
+  const bar=e.target.closest('.pd-bar');
+  if(bar){ if(Date.now()-pdNoClick<300) return; buzz(); plKind==='bd'?bdOpenSheet(bar.dataset.pdid):plOpenSheet(bar.dataset.pdid); return; }
+  const row=e.target.closest('.pd-row');
+  if(row){
+    const inn=row.closest('.pd-in'), ppm=+inn.dataset.ppm, r0=+inn.dataset.r0, r1=+inn.dataset.r1;
+    const x=e.clientX-row.getBoundingClientRect().left;
+    const m=Math.min(Math.max(r0+Math.floor(x/ppm/PL_STEP)*PL_STEP,r0),r1-PL_STEP);
+    plPreset={s:m}; buzz();
+    if(plKind==='bd') bdOpenSheet(null,row.dataset.pdlane); else plOpenSheet();
+    return;
+  }
+  if(e.target.closest('#pdHist')){ buzz(); plOpenHistory(); return; }
+  if(e.target.closest('#pdPreview')){ buzz(); plOpenPreview(); return; }
+  if(e.target.closest('#pdCopy')){
+    const txt=plMessage(); plSaveHistory();
+    copyText(txt).then(ok=>toast(ok?'คัดลอกข้อความแล้ว · วางใน LINE ได้เลย':'คัดลอกไม่ได้ ลองกด "ดูตัวอย่าง" แล้วคัดลอกจากในนั้น')); return;
+  }
+  if(e.target.closest('#pdPng')){
+    toast('กำลังสร้างรูป…');
+    plRenderImage().then(b=>{ plImgBlob=b; if(plImgUrl) URL.revokeObjectURL(plImgUrl); plImgUrl=URL.createObjectURL(b); plDownloadImage(); });
+    return;
+  }
+});
+document.addEventListener('keydown',e=>{
+  if(current!=='plan') return;
+  const bar=e.target.closest&&e.target.closest('.pd-bar');
+  if(bar&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); bar.click(); return; }
+  const open=$$('.pl-sheet').filter(x=>x.dataset.st==='true');
+  if(e.key==='Escape'&&open.length){ open.forEach(x=>plSheet('#'+x.id,false)); return; }
+  if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)&&$('#plSheet').dataset.st==='true'){ e.preventDefault(); plSave(); }
+});
+let pdRT=0;
+const pdRe=()=>{ clearTimeout(pdRT); pdRT=setTimeout(()=>{ if(current==='plan'&&!pdDrag) renderPlan(); },120); };
+window.addEventListener('resize',pdRe);
+if(PD_MQ.addEventListener) PD_MQ.addEventListener('change',()=>{ if(!pdIsDesk()) $$('.pd-tl').forEach(x=>x.classList.remove('pd-tl')); pdRe(); });
+
 
 /* ---------- EVENTS ---------- */
 document.addEventListener('click',e=>{
